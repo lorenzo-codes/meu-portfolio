@@ -15,7 +15,8 @@
 </head>
 <body>
 
-  <!-- Camadas decorativas de fundo (o JavaScript desenha nelas) -->
+  <!-- Camadas decorativas (o JavaScript desenha/controla): barra de progresso, fundo e brilho do mouse -->
+  <div id="progresso" aria-hidden="true"></div>
   <canvas id="fundo" aria-hidden="true"></canvas>
   <div id="brilho" aria-hidden="true"></div>
 
@@ -33,29 +34,69 @@
 
   <main>
 
-    <!-- ===== HERO ===== -->
+    <!-- ===== HERO: texto à esquerda, painel do projeto flutuando à direita ===== -->
     <section id="inicio" class="hero">
-      <p class="mono etiqueta"><span class="ponto"></span> aberto a oportunidades</p>
-      <h1>Olá, eu sou <span class="gradiente">Lorenzo&nbsp;Silva</span></h1>
-      <p class="digitando mono">&gt; <span id="digitado"></span><span class="cursor">|</span></p>
-      <p class="subtitulo">
-        Experiência em rotinas administrativas e foco em crescer na área de desenvolvimento de software,
-        aprendendo na prática e construindo projetos reais.
-      </p>
-      <div class="botoes">
-        <a class="botao" href="#projetos">Ver projetos</a>
-        <a class="botao secundario" href="curriculo.pdf" download>Baixar currículo</a>
+      <div class="hero-texto">
+        <p class="mono etiqueta"><span class="ponto"></span> aberto a oportunidades</p>
+        <h1>Olá, eu sou <span class="gradiente">Lorenzo&nbsp;Silva</span></h1>
+        <p class="digitando mono">&gt; <span id="digitado"></span><span class="cursor">|</span></p>
+        <p class="subtitulo">
+          Experiência em rotinas administrativas e foco em crescer na área de desenvolvimento de software,
+          aprendendo na prática e construindo projetos reais.
+        </p>
+        <div class="botoes">
+          <a class="botao" href="#projetos">Ver projetos</a>
+          <a class="botao secundario" href="curriculo.pdf" download>Baixar currículo</a>
+        </div>
+      </div>
+
+      <!-- Se ren-sures.png não existir, o bloco inteiro some (onerror) -->
+      <div class="hero-visual" aria-hidden="false">
+        <figure class="cartao-flutuante" id="cartao3d">
+          <img class="captura-hero" src="ren-sures.png" alt="Ilustração do painel de resultados do REN SURES, com valores fictícios"
+               onerror="this.closest('.hero-visual').style.display='none'" />
+          <figcaption class="selo mono">Imagem meramente ilustrativa · valores fictícios</figcaption>
+        </figure>
       </div>
     </section>
+
+    <!-- ===== NÚMEROS (todos verdadeiros; os contadores sobem sozinhos) ===== -->
+    <section class="numeros">
+      <ul class="stats">
+        <li class="revelar"><span class="num" data-alvo="2">0</span><span class="rotulo">experiências profissionais</span></li>
+        <li class="revelar"><span class="num" data-alvo="2">0</span><span class="rotulo">projetos publicados</span></li>
+        <li class="revelar"><span class="num" data-alvo="7">0</span><span class="rotulo">tecnologias em estudo</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== FAIXA DE TECNOLOGIAS EM MOVIMENTO (o JavaScript duplica a lista para o loop ficar contínuo) ===== -->
+    <div class="faixa" aria-label="Tecnologias em estudo">
+      <div class="faixa-trilho" id="trilho">
+        <span>Java</span><span>Spring</span><span>SQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span>
+      </div>
+    </div>
 
     <!-- ===== SOBRE ===== -->
     <section id="sobre">
       <h2 class="revelar"><span class="mono destaque">//</span> Sobre</h2>
       <div class="duas-colunas">
         <div class="revelar">
+
+          <!-- Foto: se foto.jpg existir ela aparece; senão fica o monograma "LS" -->
+          <div class="perfil">
+            <div class="foto">
+              <span class="monograma" aria-hidden="true">LS</span>
+              <img src="foto.jpg" alt="Foto de Lorenzo Silva" onload="this.parentElement.classList.add('com-foto')" />
+            </div>
+            <div>
+              <p class="perfil-nome">Lorenzo Silva</p>
+              <p class="mono perfil-local">Cachoeiro de Itapemirim · ES</p>
+            </div>
+          </div>
+
           <p>
-            Sou de Cachoeiro de Itapemirim (ES). Trabalhei na secretaria de uma escola, cuidando de caixa,
-            pagamentos, notas fiscais e planilhas, e também como auxiliar em sala de aula.
+            Trabalhei na secretaria de uma escola, cuidando de caixa, pagamentos, notas fiscais e planilhas,
+            e também como auxiliar em sala de aula.
           </p>
           <p>
             Sempre tive interesse por programação. Comecei Análise e Desenvolvimento de Sistemas na Multivix
@@ -78,7 +119,7 @@
     <section id="projetos">
       <h2 class="revelar"><span class="mono destaque">//</span> Projetos</h2>
 
-      <!-- Projeto em destaque -->
+      <!-- Projeto em destaque (borda com brilho girando) -->
       <article class="projeto-destaque revelar">
         <div class="projeto-info">
           <p class="mono status"><span class="ponto"></span> em estudo contínuo · 2026</p>
@@ -105,9 +146,9 @@
         <!-- Captura de tela: se o arquivo ren-sures.png existir, ela aparece; senão, fica a ilustração abaixo -->
         <div class="projeto-visual">
           <figure class="moldura">
-            <img class="captura" src="ren-sures.png" alt="Captura de tela do painel de resultados do REN SURES"
+            <img class="captura" src="ren-sures.png" alt="Ilustração do painel de resultados do REN SURES, com valores fictícios"
                  onload="this.closest('.projeto-visual').classList.add('com-imagem')" />
-            <figcaption class="selo mono">Imagem meramente ilustrativa</figcaption>
+            <figcaption class="selo mono">Imagem meramente ilustrativa · valores fictícios</figcaption>
           </figure>
           <div class="mini-painel" aria-hidden="true">
             <p class="mono">ilustração</p>
@@ -125,7 +166,7 @@
           <h3>Este portfólio</h3>
           <p>
             Feito com HTML, CSS e JavaScript. Cada versão ensina algo novo: tema claro/escuro,
-            animações, efeitos de fundo e layout responsivo.
+            animações, efeitos 3D e layout responsivo.
           </p>
           <ul class="tags pequeno"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
         </article>

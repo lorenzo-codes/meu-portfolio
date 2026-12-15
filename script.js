@@ -1,5 +1,7 @@
 // O usuário prefere menos movimento? (configuração do sistema dele)
 const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// O aparelho tem mouse de verdade? (no celular não faz sentido o efeito 3D de mouse)
+const temMouse = window.matchMedia("(hover: hover)").matches;
 
 // Cor das partículas do fundo (vem do CSS). Fica aqui no topo porque o tema usa antes do canvas ser criado.
 let corRGB = "167, 139, 250";
@@ -39,16 +41,15 @@ let apagando = false;
 
 function digitar() {
   const frase = frases[fraseAtual];
-  // slice(0, n) pega só as n primeiras letras da frase
-  alvoDigitado.textContent = frase.slice(0, letraAtual);
+  alvoDigitado.textContent = frase.slice(0, letraAtual); // slice(0, n) pega as n primeiras letras
 
   let espera = apagando ? 35 : 70;
 
   if (!apagando && letraAtual === frase.length) {
-    apagando = true;  // terminou de escrever: espera um pouco e começa a apagar
+    apagando = true;  // terminou de escrever: espera e começa a apagar
     espera = 1600;
   } else if (apagando && letraAtual === 0) {
-    apagando = false; // terminou de apagar: vai para a próxima frase
+    apagando = false; // terminou de apagar: próxima frase
     fraseAtual = (fraseAtual + 1) % frases.length;
     espera = 400;
   } else {
@@ -58,36 +59,127 @@ function digitar() {
 }
 
 if (menosMovimento) {
-  alvoDigitado.textContent = frases[0]; // sem animação: mostra só a primeira frase
+  alvoDigitado.textContent = frases[0];
 } else {
   digitar();
 }
 
-// ===== 4) Elementos aparecem ao rolar a página =====
+// ===== 4) Elementos aparecem ao rolar a página (com atraso escalonado) =====
+// Em grupos (cartões, passos, números), cada item espera um pouquinho mais que o anterior.
+document.querySelectorAll(".grade-cartoes, .trilha, .stats").forEach((grupo) => {
+  grupo.querySelectorAll(".revelar").forEach((el, i) => {
+    el.style.setProperty("--atraso", `${i * 0.12}s`);
+  });
+});
+
 // IntersectionObserver avisa quando um elemento entra na tela
 const observador = new IntersectionObserver((entradas) => {
   entradas.forEach((entrada) => {
     if (entrada.isIntersecting) {
-      entrada.target.classList.add("visivel");
-      observador.unobserve(entrada.target); // anima só uma vez
+      const el = entrada.target;
+      el.classList.add("visivel");
+      observador.unobserve(el); // anima só uma vez
+      // depois da entrada, tira o atraso para o efeito de hover não ficar "preguiçoso"
+      setTimeout(() => el.style.removeProperty("--atraso"), 1500);
     }
   });
 }, { threshold: 0.15 });
 
 document.querySelectorAll(".revelar").forEach((el) => observador.observe(el));
 
-// ===== 4.1) Cabeçalho: some ao rolar para baixo e volta ao rolar para cima =====
+// ===== 4.1) Barra de progresso + cabeçalho que some ao rolar para baixo =====
 const topo = document.querySelector(".topo");
+const barraProgresso = document.getElementById("progresso");
 let ultimoScroll = window.scrollY;
 
 window.addEventListener("scroll", () => {
   const atual = window.scrollY;
-  if (Math.abs(atual - ultimoScroll) < 6) return; // ignora movimentos mínimos
+
+  // progresso = quanto já rolou / quanto dá para rolar (de 0 a 1)
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  barraProgresso.style.transform = `scaleX(${total > 0 ? atual / total : 0})`;
+
+  // cabeçalho: ignora movimentos mínimos; esconde só depois de 80px
+  if (Math.abs(atual - ultimoScroll) < 6) return;
   const descendo = atual > ultimoScroll;
-  // esconde só depois de passar de 80px, para não sumir no topo da página
   topo.classList.toggle("escondido", descendo && atual > 80);
   ultimoScroll = atual;
 }, { passive: true });
+
+// ===== 4.2) Menu: destaca a seção que está na tela =====
+const linksMenu = document.querySelectorAll("nav a");
+const secoes = document.querySelectorAll("section[id]");
+
+const observadorMenu = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada) => {
+    if (entrada.isIntersecting) {
+      linksMenu.forEach((link) => {
+        link.classList.toggle("ativo", link.getAttribute("href") === `#${entrada.target.id}`);
+      });
+    }
+  });
+}, { rootMargin: "-40% 0px -55% 0px" }); // "linha de leitura" perto do meio da tela
+
+secoes.forEach((secao) => observadorMenu.observe(secao));
+
+// ===== 4.3) Contadores que sobem até o número final =====
+document.querySelectorAll(".num").forEach((num) => {
+  const alvo = Number(num.dataset.alvo);
+
+  const observadorNum = new IntersectionObserver((entradas) => {
+    if (!entradas[0].isIntersecting) return;
+    observadorNum.disconnect();
+
+    if (menosMovimento) { num.textContent = alvo; return; }
+
+    const duracao = 1200; // milissegundos
+    const inicio = performance.now();
+    function passo(agora) {
+      const progresso = Math.min((agora - inicio) / duracao, 1);
+      num.textContent = Math.round(alvo * progresso);
+      if (progresso < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }, { threshold: 0.6 });
+
+  observadorNum.observe(num);
+});
+
+// ===== 4.4) Faixa de tecnologias: duplica a lista para o loop emendar =====
+const trilho = document.getElementById("trilho");
+if (trilho && !menosMovimento) {
+  trilho.innerHTML += trilho.innerHTML; // a segunda cópia faz o movimento parecer infinito
+}
+
+// ===== 4.5) Painel do hero inclinando em 3D com o mouse =====
+const palco = document.querySelector(".hero-visual");
+const cartao3d = document.getElementById("cartao3d");
+
+if (palco && cartao3d && temMouse && !menosMovimento) {
+  palco.addEventListener("mousemove", (evento) => {
+    const caixa = palco.getBoundingClientRect();
+    // x e y vão de -0.5 a 0.5 (0 = centro do painel)
+    const x = (evento.clientX - caixa.left) / caixa.width - 0.5;
+    const y = (evento.clientY - caixa.top) / caixa.height - 0.5;
+    cartao3d.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 12}deg)`;
+  });
+  palco.addEventListener("mouseleave", () => {
+    cartao3d.style.transform = ""; // volta à posição de descanso do CSS
+  });
+}
+
+// ===== 4.6) Botões "magnéticos": seguem um pouquinho o cursor =====
+if (temMouse && !menosMovimento) {
+  document.querySelectorAll(".botao").forEach((botao) => {
+    botao.addEventListener("mousemove", (evento) => {
+      const caixa = botao.getBoundingClientRect();
+      const x = evento.clientX - caixa.left - caixa.width / 2;
+      const y = evento.clientY - caixa.top - caixa.height / 2;
+      botao.style.transform = `translate(${x * 0.15}px, ${y * 0.25}px)`;
+    });
+    botao.addEventListener("mouseleave", () => { botao.style.transform = ""; });
+  });
+}
 
 // ===== 5) Brilho que segue o mouse =====
 window.addEventListener("mousemove", (evento) => {
@@ -103,7 +195,6 @@ let altura = 0;
 let particulas = [];
 
 function lerCorDasParticulas() {
-  // pega o valor de --particula que está no CSS
   corRGB = getComputedStyle(raiz).getPropertyValue("--particula").trim() || corRGB;
 }
 
@@ -124,7 +215,6 @@ function desenhar() {
   ctx.clearRect(0, 0, largura, altura);
 
   particulas.forEach((p, i) => {
-    // move e "dá a volta" quando sai da tela
     p.x += p.vx;
     p.y += p.vy;
     if (p.x < 0) p.x = largura;
@@ -132,7 +222,6 @@ function desenhar() {
     if (p.y < 0) p.y = altura;
     if (p.y > altura) p.y = 0;
 
-    // desenha o ponto
     ctx.beginPath();
     ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
     ctx.fillStyle = `rgba(${corRGB}, 0.9)`;
@@ -152,7 +241,7 @@ function desenhar() {
     }
   });
 
-  if (!menosMovimento) requestAnimationFrame(desenhar); // repete a cada quadro
+  if (!menosMovimento) requestAnimationFrame(desenhar);
 }
 
 lerCorDasParticulas();

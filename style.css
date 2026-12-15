@@ -40,24 +40,28 @@ h2 { font-size: 1.6rem; margin-bottom: 24px; }
 p + p { margin-top: 14px; }
 
 main, .topo, footer { max-width: 960px; margin: 0 auto; padding-left: 20px; padding-right: 20px; position: relative; z-index: 1; }
-section { padding: 64px 0; }
+section { padding: 64px 0; scroll-margin-top: 70px; }
 
 /* ===== CAMADAS DE FUNDO ===== */
 #fundo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.55; pointer-events: none; }
 
+/* Barra de progresso de rolagem (a largura vem do JavaScript) */
+#progresso {
+  position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 30;
+  background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
+  transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+
 /* Brilho que acompanha o mouse (a posição vem do JavaScript) */
 #brilho {
-  position: fixed;
-  width: 520px; height: 520px;
-  border-radius: 50%;
+  position: fixed; width: 520px; height: 520px; border-radius: 50%;
   background: radial-gradient(circle, rgba(167, 139, 250, 0.16), transparent 65%);
   transform: translate(-50%, -50%);
   left: var(--mx, 50%); top: var(--my, 30%);
-  pointer-events: none;
-  z-index: 0;
+  pointer-events: none; z-index: 0;
 }
 
-/* ===== TOPO ===== */
+/* ===== TOPO (some ao rolar para baixo e volta ao rolar para cima) ===== */
 .topo {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding-top: 16px; padding-bottom: 16px;
@@ -65,44 +69,112 @@ section { padding: 64px 0; }
   background: color-mix(in srgb, var(--fundo) 80%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--borda);
+  transition: transform 0.35s ease;
 }
+.topo.escondido { transform: translateY(-100%); }
 .logo { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--destaque); text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 nav a { color: var(--texto-suave); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
-nav a:hover { color: var(--destaque-2); }
+nav a:hover, nav a.ativo { color: var(--destaque-2); }  /* .ativo = seção que está na tela */
 #botao-tema {
   background: none; border: 1px solid var(--borda); color: var(--texto);
   border-radius: 8px; width: 36px; height: 36px; cursor: pointer; font-size: 1.1rem;
 }
 
 /* ===== HERO ===== */
-.hero { padding-top: 110px; padding-bottom: 90px; }
+.hero {
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
+  padding-top: 80px; padding-bottom: 60px;
+}
 .etiqueta { color: var(--destaque-2); font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px; }
 .ponto {
   width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block;
   animation: pulsar 2s infinite;
 }
-.hero h1 { font-size: clamp(2.3rem, 8vw, 4.4rem); font-weight: 800; margin: 14px 0 16px; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 800; margin: 14px 0 16px; }
 .gradiente {
-  background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
+  background: linear-gradient(90deg, var(--destaque), var(--destaque-2), var(--destaque));
+  background-size: 200% auto;
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: brilhar 6s linear infinite;
 }
-.digitando { color: var(--destaque-2); font-size: 1.05rem; min-height: 1.8em; }
+.digitando { color: var(--destaque-2); font-size: 1.02rem; min-height: 1.8em; }
 .cursor { animation: piscar 1s steps(1) infinite; }
-.subtitulo { color: var(--texto-suave); font-size: 1.1rem; max-width: 600px; margin-top: 14px; }
+.subtitulo { color: var(--texto-suave); font-size: 1.08rem; max-width: 520px; margin-top: 14px; }
 
 .botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .botao {
+  display: inline-block;
   background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
   color: #07070d; padding: 12px 24px; border-radius: 10px;
   text-decoration: none; font-weight: 600; border: 1px solid transparent;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.15s ease-out, box-shadow 0.2s; /* o movimento "magnético" vem do JavaScript */
 }
-.botao:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(167, 139, 250, 0.3); }
+.botao:hover { box-shadow: 0 8px 24px rgba(167, 139, 250, 0.3); }
 .botao.secundario { background: transparent; color: var(--destaque); border-color: var(--destaque); }
+
+/* Painel flutuante do projeto, inclinado em 3D */
+.hero-visual { perspective: 1200px; animation: flutuar 6s ease-in-out infinite; }
+.cartao-flutuante {
+  margin: 0; border: 1px solid var(--borda); border-radius: 16px; overflow: hidden;
+  background: var(--fundo-cartao);
+  box-shadow: 0 30px 80px rgba(139, 92, 246, 0.28);
+  transform: rotateY(-10deg) rotateX(4deg);          /* posição de descanso */
+  transition: transform 0.15s ease-out;              /* suaviza o movimento do mouse */
+  will-change: transform;
+}
+.captura-hero { display: block; width: 100%; height: auto; }
+
+/* ===== NÚMEROS ===== */
+.numeros { padding: 20px 0 36px; }
+.stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stats li {
+  background: var(--fundo-cartao); border: 1px solid var(--borda); border-radius: 14px;
+  padding: 18px 12px; text-align: center; backdrop-filter: blur(6px);
+}
+.num {
+  display: block; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 2.3rem; line-height: 1.1;
+  background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.rotulo { color: var(--texto-suave); font-size: 0.85rem; }
+
+/* ===== FAIXA DE TECNOLOGIAS (marquee) ===== */
+.faixa {
+  overflow: hidden; padding: 14px 0; border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.faixa-trilho { display: flex; width: max-content; animation: correr 26s linear infinite; }
+.faixa-trilho span {
+  font-family: "JetBrains Mono", monospace; font-size: 0.85rem; white-space: nowrap;
+  border: 1px solid var(--borda); background: var(--fundo-cartao);
+  padding: 6px 18px; border-radius: 999px;
+  margin-right: 14px; /* margem (e não "gap") para o loop emendar sem pulo */
+}
+.faixa:hover .faixa-trilho { animation-play-state: paused; }
 
 /* ===== SOBRE ===== */
 .duas-colunas { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+.perfil { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.perfil-nome { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.15rem; }
+.perfil-local { color: var(--texto-suave); font-size: 0.8rem; margin-top: 2px !important; }
+
+/* Foto redonda com anel em degradê; sem foto, aparece o monograma */
+.foto {
+  position: relative; width: 104px; height: 104px; flex-shrink: 0; border-radius: 50%;
+  padding: 3px; background: linear-gradient(135deg, var(--destaque), var(--destaque-2));
+}
+.foto .monograma, .foto img {
+  position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 50%;
+}
+.monograma {
+  display: flex; align-items: center; justify-content: center; background: var(--fundo);
+  font-family: "Poppins", sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--destaque);
+}
+.foto img { display: none; object-fit: cover; }
+.foto.com-foto img { display: block; }
+
 .codigo {
   background: var(--fundo-cartao); border: 1px solid var(--borda); border-radius: 12px;
   padding: 20px; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; line-height: 1.8;
@@ -124,21 +196,47 @@ nav a:hover { color: var(--destaque-2); }
 .tags.pequeno { margin-top: 16px; }
 
 /* ===== PROJETO EM DESTAQUE ===== */
+/* @property ensina ao navegador que --angulo é um ângulo, assim ele consegue animá-lo */
+@property --angulo { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
 .projeto-destaque {
-  display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px;
+  position: relative;
+  display: grid; grid-template-columns: 1fr; gap: 28px;
   background: var(--fundo-cartao); border: 1px solid var(--borda); border-radius: 16px;
   padding: 28px; margin-bottom: 18px; backdrop-filter: blur(6px);
-  transition: border-color 0.3s, transform 0.3s;
+  transition: transform 0.3s;
 }
-.projeto-destaque:hover { border-color: var(--destaque); transform: translateY(-3px); }
+.projeto-destaque:hover { transform: translateY(-3px); }
+
+/* Borda com brilho girando: um degradê cônico, recortado para aparecer só na borda (máscara) */
+.projeto-destaque::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--angulo), transparent 0 55%, var(--destaque) 80%, var(--destaque-2) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: girar 5s linear infinite;
+}
+
 .projeto-info h3 { font-size: 1.7rem; margin: 6px 0 2px; }
 .categoria { color: var(--destaque-2); font-size: 0.82rem; margin-bottom: 14px; }
 .status { color: var(--destaque-2); font-size: 0.78rem; display: inline-flex; align-items: center; gap: 8px; }
 .lista { list-style: none; margin-top: 16px; display: grid; gap: 6px; font-size: 0.95rem; }
 .lista li::before { content: "▸ "; color: var(--destaque); }
+@media (min-width: 761px) { .lista { grid-template-columns: 1fr 1fr; column-gap: 24px; } }
 
-/* Painel ilustrativo com barras que crescem */
+/* Captura de tela do projeto (com tarja discreta) */
 .projeto-visual { display: flex; align-items: center; justify-content: center; }
+.moldura { display: none; width: 100%; margin: 0; border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; }
+.captura { display: block; width: 100%; height: auto; }
+.selo {
+  text-align: center; font-size: 0.68rem; letter-spacing: 0.04em; padding: 5px 10px;
+  color: var(--texto-suave); background: rgba(167, 139, 250, 0.1); border-top: 1px solid var(--borda);
+}
+.projeto-visual.com-imagem .moldura { display: block; }
+.projeto-visual.com-imagem .mini-painel { display: none; }
+
+/* Painel ilustrativo (aparece só se não houver captura) */
 .mini-painel {
   width: 100%; max-width: 280px; border: 1px solid var(--borda); border-radius: 12px;
   padding: 16px; background: linear-gradient(160deg, rgba(167, 139, 250, 0.12), rgba(34, 211, 238, 0.08));
@@ -156,7 +254,7 @@ nav a:hover { color: var(--destaque-2); }
 .grade-cartoes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .cartao {
   background: var(--fundo-cartao); border: 1px solid var(--borda); border-radius: 14px;
-  padding: 22px; backdrop-filter: blur(6px); transition: border-color 0.3s, transform 0.3s;
+  padding: 22px; backdrop-filter: blur(6px);
 }
 .cartao:hover { border-color: var(--destaque); transform: translateY(-3px); }
 .cartao h3 { margin: 6px 0 10px; font-size: 1.15rem; }
@@ -175,46 +273,41 @@ nav a:hover { color: var(--destaque-2); }
 .data { color: var(--texto-suave); font-size: 0.84rem; padding-top: 4px; }
 
 /* ===== CONTATO / RODAPÉ ===== */
+.links-contato { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .email { color: var(--destaque-2); font-size: 1.2rem; }
 footer { padding-top: 24px; padding-bottom: 36px; color: var(--texto-suave); font-size: 0.85rem; border-top: 1px solid var(--borda); }
 
-/* ===== CABEÇALHO QUE SOME AO ROLAR PARA BAIXO ===== */
-.topo { transition: transform 0.35s ease; }
-.topo.escondido { transform: translateY(-100%); }
-section { scroll-margin-top: 70px; } /* evita o título ficar colado no topo ao clicar no menu */
-
-/* ===== CAPTURA DE TELA DO PROJETO ===== */
-.moldura { display: none; width: 100%; margin: 0; border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; }
-.captura { display: block; width: 100%; height: auto; }
-/* Tarja discreta embaixo da imagem */
-.selo { text-align: center; font-size: 0.68rem; letter-spacing: 0.04em; padding: 5px 10px; color: var(--texto-suave); background: rgba(167, 139, 250, 0.1); border-top: 1px solid var(--borda); }
-.projeto-visual.com-imagem .moldura { display: block; }
-.projeto-visual.com-imagem .mini-painel { display: none; }
-/* Com a captura (imagem larga), o cartão vira uma coluna só: texto em cima, imagem embaixo */
-.projeto-destaque { grid-template-columns: 1fr; }
-@media (min-width: 761px) { .lista { grid-template-columns: 1fr 1fr; column-gap: 24px; } }
-
-/* ===== LINKS DE CONTATO ===== */
-.links-contato { display: flex; flex-wrap: wrap; gap: 8px 28px; }
-
-/* ===== ANIMAÇÃO DE ENTRADA AO ROLAR ===== */
-.js .revelar { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+/* ===== ANIMAÇÃO DE ENTRADA AO ROLAR (com atraso escalonado) ===== */
+.js .revelar {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--atraso, 0s);
+}
 .js .revelar.visivel { opacity: 1; transform: none; }
 
+/* ===== KEYFRAMES (as animações em si) ===== */
 @keyframes pulsar { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
 @keyframes piscar { 50% { opacity: 0; } }
+@keyframes brilhar { to { background-position: 200% center; } }
+@keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes correr { to { transform: translateX(-50%); } }
+@keyframes girar { to { --angulo: 360deg; } }
 
 /* Quem prefere menos movimento no sistema: desliga as animações */
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
   .js .revelar { opacity: 1; transform: none; }
+  .faixa-trilho { flex-wrap: wrap; width: auto; }
 }
 
 /* ===== CELULAR ===== */
 @media (max-width: 760px) {
-  .duas-colunas, .projeto-destaque, .grade-cartoes, .trilha { grid-template-columns: 1fr; }
+  .hero, .duas-colunas, .grade-cartoes, .trilha { grid-template-columns: 1fr; }
+  .hero { padding-top: 60px; gap: 32px; }
+  .cartao-flutuante { transform: none; }
+  .stats { gap: 10px; }
+  .num { font-size: 1.8rem; }
   .linha { grid-template-columns: 1fr; gap: 4px; }
   .topo { flex-wrap: wrap; }
-  .hero { padding-top: 70px; }
-  #brilho { display: none; } /* o brilho do mouse não faz sentido em tela de toque */
+  #brilho { display: none; }
 }
