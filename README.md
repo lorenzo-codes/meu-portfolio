@@ -43,6 +43,9 @@ Este portfólio é o meu primeiro projeto publicado com versionamento no GitHub.
 ├── curriculo.pdf    # currículo para download
 ├── foto.jpg         # foto de perfil
 ├── ren-sures.png    # imagem ilustrativa do projeto REN SURES
+├── favicon.svg      # ícone da aba do navegador
+├── favicon.png      # versão em PNG do ícone
+├── og-image.jpg     # imagem de prévia ao compartilhar o link
 └── preview.png      # prévia usada neste README
 ```
 

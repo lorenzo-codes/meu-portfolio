@@ -260,6 +260,11 @@ nav a:hover, nav a.ativo { color: var(--destaque-2); }  /* .ativo = seção que 
 .cartao h3 { margin: 6px 0 10px; font-size: 1.15rem; }
 .cartao.vazio { border-style: dashed; color: var(--texto-suave); }
 
+/* Link "Ver código" dentro do cartão */
+.link-codigo { margin-top: 16px; }
+.link-codigo a { color: var(--destaque-2); font-family: "JetBrains Mono", monospace; font-size: 0.85rem; text-decoration: none; }
+.link-codigo a:hover { text-decoration: underline; }
+
 /* ===== PRÓXIMOS PASSOS ===== */
 .trilha { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .trilha li { display: flex; gap: 16px; align-items: flex-start; }
