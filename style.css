@@ -317,6 +317,8 @@ footer { padding-top: 24px; padding-bottom: 36px; color: var(--texto-suave); fon
   .stats { gap: 10px; }
   .num { font-size: 1.8rem; }
   .linha { grid-template-columns: 1fr; gap: 4px; }
-  .topo { flex-wrap: wrap; }
+  /* Cabeçalho centralizado no celular: logo, menu e botão de tema empilhados no centro */
+  .topo { flex-direction: column; justify-content: center; text-align: center; gap: 8px; padding-top: 12px; padding-bottom: 12px; }
+  nav { justify-content: center; gap: 4px 14px; }
   #brilho { display: none; }
 }
