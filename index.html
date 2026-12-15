@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lorenzo Silva | Portfólio</title>
+  <meta name="description" content="Portfólio de Lorenzo Silva: experiência administrativa e estudos em desenvolvimento de software." />
+  <!-- Marca a página como "com JavaScript" antes de desenhar. O CSS usa isso para animar as entradas;
+       se o JS falhar, o conteúdo continua visível. -->
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Camadas decorativas de fundo (o JavaScript desenha nelas) -->
+  <canvas id="fundo" aria-hidden="true"></canvas>
+  <div id="brilho" aria-hidden="true"></div>
+
+  <header class="topo">
+    <a class="logo" href="#inicio">&lt;lorenzo /&gt;</a>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#proximos">Próximos passos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button id="botao-tema" aria-label="Alternar tema claro e escuro">◐</button>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section id="inicio" class="hero">
+      <p class="mono etiqueta"><span class="ponto"></span> aberto a oportunidades</p>
+      <h1>Olá, eu sou <span class="gradiente">Lorenzo&nbsp;Silva</span></h1>
+      <p class="digitando mono">&gt; <span id="digitado"></span><span class="cursor">|</span></p>
+      <p class="subtitulo">
+        Experiência em rotinas administrativas e foco em crescer na área de desenvolvimento de software,
+        aprendendo na prática e construindo projetos reais.
+      </p>
+      <div class="botoes">
+        <a class="botao" href="#projetos">Ver projetos</a>
+        <a class="botao secundario" href="curriculo.pdf" download>Baixar currículo</a>
+      </div>
+    </section>
+
+    <!-- ===== SOBRE ===== -->
+    <section id="sobre">
+      <h2 class="revelar"><span class="mono destaque">//</span> Sobre</h2>
+      <div class="duas-colunas">
+        <div class="revelar">
+          <p>
+            Sou de Cachoeiro de Itapemirim (ES). Trabalhei na secretaria de uma escola, cuidando de caixa,
+            pagamentos, notas fiscais e planilhas, e também como auxiliar em sala de aula.
+          </p>
+          <p>
+            Sempre tive interesse por programação. Comecei Análise e Desenvolvimento de Sistemas na Multivix
+            e estou retomando os estudos com foco em Java, Spring, SQL e nos fundamentos da web.
+            Prefiro mostrar só o que de fato aprendi, por isso este portfólio cresce junto com o meu estudo.
+          </p>
+        </div>
+
+        <!-- Cartão em estilo "código": pura decoração, escrito como um objeto JavaScript -->
+        <pre class="codigo revelar" aria-label="Resumo em formato de código"><code><span class="c-pal">const</span> <span class="c-var">lorenzo</span> = {
+  <span class="c-chave">cidade</span>: <span class="c-txt">"Cachoeiro de Itapemirim, ES"</span>,
+  <span class="c-chave">experiencia</span>: <span class="c-txt">"rotinas administrativas"</span>,
+  <span class="c-chave">estudando</span>: [<span class="c-txt">"Java"</span>, <span class="c-txt">"Spring"</span>, <span class="c-txt">"SQL"</span>, <span class="c-txt">"Web"</span>],
+  <span class="c-chave">faculdade</span>: <span class="c-txt">"retomada prevista"</span>,
+};</code></pre>
+      </div>
+    </section>
+
+    <!-- ===== PROJETOS ===== -->
+    <section id="projetos">
+      <h2 class="revelar"><span class="mono destaque">//</span> Projetos</h2>
+
+      <!-- Projeto em destaque -->
+      <article class="projeto-destaque revelar">
+        <div class="projeto-info">
+          <p class="mono status"><span class="ponto"></span> em estudo contínuo · 2026</p>
+          <h3>REN SURES</h3>
+          <p class="mono categoria">Sistema web de registro financeiro</p>
+          <p>
+            Aplicação web para registrar operações financeiras, calcular o lucro automaticamente e
+            acompanhar o saldo por conta. Desenvolvida com apoio de IA; estou estudando o código para
+            dominar cada parte e conseguir explicá-la e evoluí-la sozinho.
+          </p>
+          <ul class="lista">
+            <li>Cadastro e login de usuários</li>
+            <li>Registro de operações com cálculo automático de lucro</li>
+            <li>Histórico com filtros por período e exportação</li>
+            <li>Saldo por conta, saques e gráficos de resultado</li>
+            <li>Calculadora financeira (comissão e cenários)</li>
+            <li>Instalável no celular como aplicativo (PWA)</li>
+          </ul>
+          <ul class="tags pequeno">
+            <li>Front-end</li><li>Supabase</li><li>Vercel</li><li>GitHub</li><li>PWA</li><li>API externa</li>
+          </ul>
+        </div>
+
+        <!-- Ilustração decorativa (não é uma captura de tela real) -->
+        <div class="projeto-visual" aria-hidden="true">
+          <div class="mini-painel">
+            <p class="mono">ilustração</p>
+            <div class="barras">
+              <span style="--h: 45%"></span><span style="--h: 70%"></span><span style="--h: 55%"></span>
+              <span style="--h: 85%"></span><span style="--h: 65%"></span><span style="--h: 95%"></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="grade-cartoes">
+        <article class="cartao revelar">
+          <p class="mono status"><span class="ponto"></span> em evolução</p>
+          <h3>Este portfólio</h3>
+          <p>
+            Feito com HTML, CSS e JavaScript. Cada versão ensina algo novo: tema claro/escuro,
+            animações, efeitos de fundo e layout responsivo.
+          </p>
+          <ul class="tags pequeno"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </article>
+
+        <article class="cartao vazio revelar">
+          <p class="mono status">em breve</p>
+          <p>
+            Próximos projetos em Java e SQL entram aqui somente quando eu os terminar e souber
+            explicar cada parte.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== PRÓXIMOS PASSOS ===== -->
+    <section id="proximos">
+      <h2 class="revelar"><span class="mono destaque">//</span> Próximos passos</h2>
+      <ol class="trilha">
+        <li class="revelar"><span class="mono numero">01</span><div><h3>Dominar o REN SURES</h3><p>Ler, explicar e refatorar cada parte do projeto.</p></div></li>
+        <li class="revelar"><span class="mono numero">02</span><div><h3>Java + Spring</h3><p>Construir uma API REST própria, do zero.</p></div></li>
+        <li class="revelar"><span class="mono numero">03</span><div><h3>SQL</h3><p>Modelagem de dados e consultas.</p></div></li>
+        <li class="revelar"><span class="mono numero">04</span><div><h3>Git e GitHub</h3><p>Versionar tudo e publicar projetos no dia a dia.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- ===== EXPERIÊNCIA ===== -->
+    <section id="experiencia">
+      <h2 class="revelar"><span class="mono destaque">//</span> Experiência</h2>
+
+      <div class="linha revelar">
+        <p class="mono data">02/2025 → 04/2025</p>
+        <div>
+          <h3>Auxiliar Administrativo · Microlins</h3>
+          <p>Secretaria da escola: fechamento de caixa, recebimentos, pagamento de contas,
+             emissão de notas fiscais, planilhas e arquivamento de documentos.</p>
+        </div>
+      </div>
+
+      <div class="linha revelar">
+        <p class="mono data">04/2024 → 07/2024</p>
+        <div>
+          <h3>Auxiliar em Sala de Aula · Maple Bear Cachoeiro</h3>
+          <p>Acompanhamento de alunos em atividades práticas e do progresso individual.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section id="contato" class="revelar">
+      <h2><span class="mono destaque">//</span> Contato</h2>
+      <p>Vamos conversar? O jeito mais rápido é por e-mail.</p>
+      <p><a class="email" href="mailto:ls.lorenzosilva11@gmail.com">ls.lorenzosilva11@gmail.com</a></p>
+      <!-- TAREFA SUA: quando criar seu GitHub e LinkedIn, adicione os links aqui, no mesmo formato do e-mail -->
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="mono">© <span id="ano"></span> Lorenzo Silva</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
