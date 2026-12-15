@@ -2,7 +2,7 @@
 
 Site pessoal para apresentar minha experiência e meus projetos na área de desenvolvimento de software.
 
-**Ao vivo:** https://meu-portfolio-gilt-two.vercel.app
+**Ao vivo:** https://lorenzosilva-dev.vercel.app
 
 ![Prévia do portfólio](preview.png)
 
@@ -64,6 +64,19 @@ Depois, acesse http://localhost:8000.
 ## Como foi feito
 
 O site foi desenvolvido por mim com o apoio de IA (Claude), em formato de aprendizado. O código é comentado em português e estou estudando cada técnica usada, para conseguir explicar e evoluir o projeto sozinho.
+
+### Uso de IA no desenvolvimento
+
+Uso IA como apoio para construir e aprender. Meu papel no processo:
+
+- descrever o que preciso, com requisitos claros;
+- revisar e testar o resultado no site publicado;
+- pedir ajustes e decidir entre as opções;
+- estudar o código gerado e manter uma lista de estudos;
+- publicar e atualizar o projeto (GitHub e Vercel);
+- cuidar de detalhes como privacidade, nomes neutros e dados fictícios.
+
+Ainda estou em aprendizado: o objetivo é conseguir explicar e evoluir cada parte do código sozinho. Esse processo também aparece na seção "Como eu uso IA" do site.
 
 ## Sobre o REN SURES
 

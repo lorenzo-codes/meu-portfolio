@@ -260,6 +260,10 @@ nav a:hover, nav a.ativo { color: var(--destaque-2); }  /* .ativo = seção que 
 .cartao h3 { margin: 6px 0 10px; font-size: 1.15rem; }
 .cartao.vazio { border-style: dashed; color: var(--texto-suave); }
 
+/* Seção "Como eu uso IA" */
+.intro-ia { max-width: 640px; margin: 0 0 24px; color: var(--texto-suave); }
+.nota-ia { margin-top: 22px; font-size: 0.85rem; color: var(--texto-suave); }
+
 /* Link "Ver código" dentro do cartão */
 .link-codigo { margin-top: 16px; }
 .link-codigo a { color: var(--destaque-2); font-family: "JetBrains Mono", monospace; font-size: 0.85rem; text-decoration: none; }
