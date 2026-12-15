@@ -76,6 +76,19 @@ const observador = new IntersectionObserver((entradas) => {
 
 document.querySelectorAll(".revelar").forEach((el) => observador.observe(el));
 
+// ===== 4.1) Cabeçalho: some ao rolar para baixo e volta ao rolar para cima =====
+const topo = document.querySelector(".topo");
+let ultimoScroll = window.scrollY;
+
+window.addEventListener("scroll", () => {
+  const atual = window.scrollY;
+  if (Math.abs(atual - ultimoScroll) < 6) return; // ignora movimentos mínimos
+  const descendo = atual > ultimoScroll;
+  // esconde só depois de passar de 80px, para não sumir no topo da página
+  topo.classList.toggle("escondido", descendo && atual > 80);
+  ultimoScroll = atual;
+}, { passive: true });
+
 // ===== 5) Brilho que segue o mouse =====
 window.addEventListener("mousemove", (evento) => {
   raiz.style.setProperty("--mx", evento.clientX + "px");

@@ -178,6 +178,25 @@ nav a:hover { color: var(--destaque-2); }
 .email { color: var(--destaque-2); font-size: 1.2rem; }
 footer { padding-top: 24px; padding-bottom: 36px; color: var(--texto-suave); font-size: 0.85rem; border-top: 1px solid var(--borda); }
 
+/* ===== CABEÇALHO QUE SOME AO ROLAR PARA BAIXO ===== */
+.topo { transition: transform 0.35s ease; }
+.topo.escondido { transform: translateY(-100%); }
+section { scroll-margin-top: 70px; } /* evita o título ficar colado no topo ao clicar no menu */
+
+/* ===== CAPTURA DE TELA DO PROJETO ===== */
+.moldura { display: none; width: 100%; margin: 0; border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; }
+.captura { display: block; width: 100%; height: auto; }
+/* Tarja discreta embaixo da imagem */
+.selo { text-align: center; font-size: 0.68rem; letter-spacing: 0.04em; padding: 5px 10px; color: var(--texto-suave); background: rgba(167, 139, 250, 0.1); border-top: 1px solid var(--borda); }
+.projeto-visual.com-imagem .moldura { display: block; }
+.projeto-visual.com-imagem .mini-painel { display: none; }
+/* Com a captura (imagem larga), o cartão vira uma coluna só: texto em cima, imagem embaixo */
+.projeto-destaque { grid-template-columns: 1fr; }
+@media (min-width: 761px) { .lista { grid-template-columns: 1fr 1fr; column-gap: 24px; } }
+
+/* ===== LINKS DE CONTATO ===== */
+.links-contato { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
 /* ===== ANIMAÇÃO DE ENTRADA AO ROLAR ===== */
 .js .revelar { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .js .revelar.visivel { opacity: 1; transform: none; }

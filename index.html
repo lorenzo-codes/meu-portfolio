@@ -102,9 +102,14 @@
           </ul>
         </div>
 
-        <!-- Ilustração decorativa (não é uma captura de tela real) -->
-        <div class="projeto-visual" aria-hidden="true">
-          <div class="mini-painel">
+        <!-- Captura de tela: se o arquivo ren-sures.png existir, ela aparece; senão, fica a ilustração abaixo -->
+        <div class="projeto-visual">
+          <figure class="moldura">
+            <img class="captura" src="ren-sures.png" alt="Captura de tela do painel de resultados do REN SURES"
+                 onload="this.closest('.projeto-visual').classList.add('com-imagem')" />
+            <figcaption class="selo mono">Imagem meramente ilustrativa</figcaption>
+          </figure>
+          <div class="mini-painel" aria-hidden="true">
             <p class="mono">ilustração</p>
             <div class="barras">
               <span style="--h: 45%"></span><span style="--h: 70%"></span><span style="--h: 55%"></span>
@@ -172,8 +177,11 @@
     <section id="contato" class="revelar">
       <h2><span class="mono destaque">//</span> Contato</h2>
       <p>Vamos conversar? O jeito mais rápido é por e-mail.</p>
-      <p><a class="email" href="mailto:ls.lorenzosilva11@gmail.com">ls.lorenzosilva11@gmail.com</a></p>
-      <!-- TAREFA SUA: quando criar seu GitHub e LinkedIn, adicione os links aqui, no mesmo formato do e-mail -->
+      <p class="links-contato">
+        <a class="email" href="mailto:lorenzosilva.dev@gmail.com">lorenzosilva.dev@gmail.com</a>
+        <a class="email" href="https://github.com/lorenzo-codes" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <!-- TAREFA SUA: quando criar seu LinkedIn, adicione o link aqui, no mesmo formato -->
     </section>
 
   </main>
